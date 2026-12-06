@@ -30,8 +30,7 @@ RUN CGO_ENABLED=1 GOOS=linux go build \
 FROM alpine:latest AS final
 
 # Устанавливаем необходимые зависимости (например, для работы с сертификатами)
-RUN apk --no-cache add ca-certificates
-RUN apk add ffmpeg
+RUN apk add --no-cache ca-certificates ffmpeg
 # Устанавливаем рабочую директорию
 WORKDIR /root/
 
@@ -42,7 +41,7 @@ COPY --from=builder /app/main .
 RUN chmod +x ./main
 
 # Открываем порт (если нужно)
-EXPOSE 8080
+EXPOSE 3030
 
 # Запускаем приложение
 CMD ["./main"]

@@ -20,12 +20,12 @@ import (
 func main() {
 	sqllite, err := database.New("./sqlite.db")
 	if err != nil {
-		fmt.Printf(fmt.Errorf("база данных не открылась: %w", err).Error())
+		fmt.Printf("база данных не открылась: %v\n", err)
 		return
 	}
 	err = sqllite.CreateTable()
 	if err != nil {
-		fmt.Printf(fmt.Errorf("база данных не создалась: %w", err).Error())
+		fmt.Printf("база данных не создалась: %v\n", err)
 		return
 	}
 	streamer := streamer.FileStreamer{}
@@ -42,6 +42,9 @@ func main() {
 		r.Get("/all", video.GetAllVideo(sqllite))
 		r.Post("/upload", video.Upload(sqllite))
 		r.Get("/delete", video.Delete(sqllite))
+		r.Get("/subtitles", video.ListSubtitles(sqllite))
+		r.Get("/subtitles/{language}", video.SubtitleTrack(sqllite))
+		r.Post("/subtitles/{language}", video.SubtitleTrack(sqllite))
 		r.Get("/hls/*", video.HLSHandler())
 	})
 

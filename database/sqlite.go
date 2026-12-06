@@ -38,6 +38,9 @@ func (db *DB) CreateTable() error {
 	if err := db.CreateVideosTable(); err != nil {
 		return fmt.Errorf("ошибка videos: %w", err)
 	}
+	if err := db.createSubtitlesTable(); err != nil {
+		return fmt.Errorf("ошибка video_subtitles: %w", err)
+	}
 	return nil
 }
 
